@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Générateur de QR Code</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="wrapper">
+        <h1>Générateur de QR Code</h1>
+        
+        <div class="form">
+            <div class="error-message" id="error-message">
+                 <span id="error-text"></span>
+            </div>
+            <input 
+                type="text" 
+                id="text"
+                placeholder="Entrez un texte ou un lien (max 2000 caractères)"
+                maxlength="2000"
+            >
+            <span class="char-counter" id="char-counter">0 / 2000 caractères</span>
+            <button id="generate">Générer le QR Code</button>
+        </div>
+        <div class="result" id="result">
+            <canvas id="qrcode"></canvas>
+            <a id="download" href="" download="qrcode.png">📥 Télécharger le QR Code</a>
+            <button id="reset" class="reset-btn"> Nouveau QR Code</button>
+        </div>
+        <div class="info-box">
+            <strong> Conseils d'utilisation :</strong>
+            • Les URLs et textes courts donnent les meilleurs résultats<br>
+            • Évitez les textes de plus de 1000 caractères<br>
+            • Testez votre QR code après génération
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+    <script src="test.js"></script>
+</body>
+</html>

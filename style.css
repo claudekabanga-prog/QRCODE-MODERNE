@@ -1,0 +1,265 @@
+/* Reset général */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* Body et centrage */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #3b7a6e;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    padding: 20px;
+}
+
+/* Conteneur principal */
+.wrapper {
+    background-color: #0a0a0a;
+    padding: 20px;
+    border-radius: 30px;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+    width: 500px;
+    max-width: 500px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+/* Formulaire */
+.form {
+    display: flex;
+    flex-direction: column;
+    background-color: #252525;
+    padding: 20px;
+    border-radius: 30px;
+    border: 2px solid rgba(255, 255, 255, 0.2);  
+}
+
+/* Message d'erreur */
+.error-message {
+    display: none;
+    background-color: rgba(255, 74, 74, 0.2);
+    border: 1px solid #ff4a4a;
+    border-radius: 15px;
+    padding: 12px;
+    margin-bottom: 15px;
+    color: #ff4a4a;
+    font-size: 14px;
+    text-align: left;
+    animation: slideDown 0.3s ease-out;
+}
+
+.error-message.show {
+    display: block;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Champ de saisie */
+input {
+    padding: 15px;
+    outline: none;
+    border-radius: 30px;
+    background-color: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.2); 
+    color: #fff;
+    margin-top: 10px;
+    font-size: 16px;
+    transition: border-color 0.3s, transform 0.3s;
+}
+
+input:focus {
+    border-color: #4aff87;
+}
+
+input.error {
+    border-color: #ff4a4a;
+    animation: shake 0.4s;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+}
+
+input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Compteur de caractères */
+.char-counter {
+    display: block;
+    text-align: right;
+    margin-top: 8px;
+    margin-bottom: 5px;
+    font-size: 13px;
+    color: #999;
+    transition: color 0.3s, transform 0.2s;
+}
+
+.char-counter.warning {
+    color: #ffaa00;
+    font-weight: bold;
+    transform: scale(1.05);
+}
+
+.char-counter.error {
+    color: #ff4a4a;
+    font-weight: bold;
+    transform: scale(1.1);
+}
+
+/* Boutons généraux */
+button, #download {
+    padding: 15px;
+    outline: none;
+    border-radius: 30px;
+    background-color: #4aff87;
+    border: 2px solid rgba(255, 255, 255, 0.2); 
+    color: #000;
+    margin-top: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 16px;
+}
+
+button:hover:not(:disabled), #download:hover {
+    background-color: #8ff5b1;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(74, 255, 135, 0.4);
+}
+
+button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+button:disabled {
+    background-color: #555;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* Bouton de réinitialisation */
+.reset-btn {
+    background-color: transparent !important;
+    border: 2px solid #4aff87 !important;
+    color: #4aff87 !important;
+    margin-top: 15px !important;
+}
+
+.reset-btn:hover {
+    background-color: #4aff87 !important;
+    color: #000 !important;
+}
+
+/* Zone de résultat */
+.result {
+    margin-top: 10px;
+    width: 100%;
+    height: auto;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.result.active {
+    display: flex;
+}
+
+/* Canvas du QR Code */
+#qrcode {
+    margin-top: 10px;
+    width: 100%;
+    height: auto;
+    border: 2px solid rgba(255, 255, 255, 0.2);  
+    border-radius: 30px;
+    background-color: white;
+    padding: 15px;
+}
+
+/* Bouton de téléchargement */
+#download {
+    display: none;
+    margin-top: 10px;
+    font-size: 14px;
+    width: 100%;
+}
+
+/* Box d'information */
+.info-box {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: rgba(74, 255, 135, 0.1);
+    border: 1px solid rgba(74, 255, 135, 0.3);
+    border-radius: 20px;
+    font-size: 13px;
+    color: #4aff87;
+    text-align: left;
+}
+
+.info-box strong {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 550px) {
+    .wrapper {
+        width: 100%;
+        max-width: 100%;
+        padding: 15px;
+    }
+    
+    h1 {
+        font-size: 18px;
+    }
+    
+    .form {
+        padding: 15px;
+    }
+    
+    input, button, #download {
+        font-size: 14px;
+    }
+    
+    .char-counter {
+        font-size: 12px;
+    }
+}
